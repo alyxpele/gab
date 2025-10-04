@@ -24,6 +24,7 @@ export const { cva, cx, compose } = defineConfig({
     },
 })
 
+// merge classes of a record
 export const rcx = <T extends string>(
     classes: Record<T, string>,
     extend?: string | Partial<Record<T, string>>,

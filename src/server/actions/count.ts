@@ -1,5 +1,5 @@
-import fs from 'node:fs/promises'
 import { createServerFn } from '@tanstack/react-start'
+import fs from 'node:fs/promises'
 
 const filePath = process.env.COUNT_PATH ?? '/tmp/count.txt'
 
@@ -17,20 +17,15 @@ async function writeCount(count: number) {
     console.log('[server] updateCount:', count)
 }
 
-const getCount = createServerFn({
+export const getCount = createServerFn({
     method: 'GET',
 }).handler(async () => {
     return readCount()
 })
 
-const updateCount = createServerFn({ method: 'POST' })
+export const updateCount = createServerFn({ method: 'POST' })
     .inputValidator((d: number) => d)
     .handler(async ({ data }) => {
         const count = await readCount()
         await writeCount(count + data)
     })
-
-export {
-    getCount,
-    updateCount,
-}

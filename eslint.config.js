@@ -1,9 +1,9 @@
 import eslint from '@eslint/js'
-import tseslint from 'typescript-eslint'
 import stylistic from '@stylistic/eslint-plugin'
 import react from 'eslint-plugin-react'
 import reactHooks from 'eslint-plugin-react-hooks'
 import { defineConfig } from 'eslint/config'
+import tseslint from 'typescript-eslint'
 
 export default defineConfig([
     eslint.configs.recommended,
@@ -31,11 +31,7 @@ export default defineConfig([
                 tsconfigRootDir: import.meta.dirname,
             },
         },
-        settings: {
-            react: {
-                version: 'detect',
-            },
-        },
+        settings: { react: { version: 'detect' } },
         rules: {
             '@stylistic/max-len': ['error', {
                 code: 120,
@@ -57,6 +53,9 @@ export default defineConfig([
             '@stylistic/multiline-ternary': ['error', 'never'],
             '@stylistic/jsx-one-expression-per-line': ['error', { allow: 'non-jsx' }],
             '@typescript-eslint/array-type': ['error', { default: 'generic' }],
+            'sort-imports': ['error', { ignoreDeclarationSort: true }],
+            '@stylistic/object-curly-newline': ['error', { multiline: true, minProperties: 4, consistent: true }],
+            '@stylistic/object-property-newline': ['error', { allowAllPropertiesOnSameLine: true }],
         },
     },
 ])

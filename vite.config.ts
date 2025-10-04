@@ -14,12 +14,12 @@ export default defineConfig({
             projects: ['./tsconfig.json'],
         }),
         tanstackStart(),
-        netlify(),
         react({
             babel: {
                 plugins: ['babel-plugin-react-compiler'],
             },
         }),
         tailwindcss(),
+        netlify(),
     ],
 })

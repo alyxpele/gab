@@ -1,6 +1,6 @@
 import { ScrollArea, Separator } from '@base-ui-components/react'
 import { Tabs } from '@base-ui-components/react/tabs'
-import { getRouteApi, Outlet, useParams } from '@tanstack/react-router'
+import { Outlet, getRouteApi, useParams } from '@tanstack/react-router'
 import { useState } from 'react'
 import { Badge } from '~/components/ui/Badge'
 import { IconButton } from '~/components/ui/IconButton'

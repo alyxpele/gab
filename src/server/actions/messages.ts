@@ -10,7 +10,7 @@ function hash(data: object) {
     return hash.digest('hex')
 }
 
-const getMessages = createServerFn({
+export const getMessages = createServerFn({
     method: 'GET',
 }).handler(async () => {
     const messages = mails satisfies Array<Message>
@@ -18,15 +18,10 @@ const getMessages = createServerFn({
     return messages.map((message) => ({ ...message, id: hash(message) }))
 })
 
-const getMessage = createServerFn({
+export const getMessage = createServerFn({
     method: 'GET',
 })
     .inputValidator((data: string) => data)
     .handler(async (ctx) => {
         return (await getMessages()).find((m) => m.id === ctx.data)
     })
-
-export {
-    getMessage, getMessages
-}
-
